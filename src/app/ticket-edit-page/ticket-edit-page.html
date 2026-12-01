@@ -1,1 +1,70 @@
-<p>ticket-edit-page works!</p>
+<h1>Edit Ticket</h1>
+
+@if (notFound()) {
+  <p class="notice notice-error" role="alert">This ticket was not found.</p>
+  <a class="btn" routerLink="/public-viewing-page">Back to list</a>
+} @else {
+  @if (errorMessage()) {
+    <p class="notice notice-error" role="alert">{{ errorMessage() }}</p>
+  }
+
+  <form class="edit-form" [formGroup]="editForm" (ngSubmit)="onSubmit()" novalidate>
+    <div class="row">
+      <label for="barangayLocation">Barangay: *</label>
+      <div>
+        <input id="barangayLocation" type="text" formControlName="barangayLocation" />
+        @if (isInvalid('barangayLocation')) { <span class="field-error">Please enter the barangay.</span> }
+      </div>
+    </div>
+    <div class="row">
+      <label for="issueAndConcern">Issue or concern: *</label>
+      <div>
+        <textarea id="issueAndConcern" rows="4" formControlName="issueAndConcern"></textarea>
+        @if (isInvalid('issueAndConcern')) { <span class="field-error">Please write at least 10 characters.</span> }
+      </div>
+    </div>
+    <div class="row">
+      <label for="category">Category:</label>
+      <div>
+        <select id="category" formControlName="category">
+          @for (category of categories; track category) {
+            <option [value]="category">{{ category }}</option>
+          }
+        </select>
+      </div>
+    </div>
+    <div class="row">
+      <label for="placeOfResidence">Place of residence: *</label>
+      <div>
+        <input id="placeOfResidence" type="text" formControlName="placeOfResidence" />
+        @if (isInvalid('placeOfResidence')) { <span class="field-error">Please enter the place of residence.</span> }
+      </div>
+    </div>
+    <div class="row">
+      <label for="roadNumber">Road/Street number: *</label>
+      <div>
+        <input id="roadNumber" type="number" formControlName="roadNumber" />
+        @if (isInvalid('roadNumber')) { <span class="field-error">Please enter a number of 1 or more.</span> }
+      </div>
+    </div>
+    <div class="row">
+      <label for="nameOfResident">Name:</label>
+      <div><input id="nameOfResident" type="text" formControlName="nameOfResident" /></div>
+    </div>
+    <div class="row">
+      <label for="status">Status:</label>
+      <div>
+        <select id="status" formControlName="status">
+          @for (status of statuses; track status) {
+            <option [value]="status">{{ status }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <p>
+      <button type="submit" [disabled]="editForm.invalid" class="btn-submit">Save changes</button>
+      <a class="btn" [routerLink]="['/public-viewing-page', id]">Cancel</a>
+    </p>
+  </form>
+}
