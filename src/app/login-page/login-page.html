@@ -1,1 +1,30 @@
-<p>login-page works!</p>
+<h1>Admin Login</h1>
+
+@if (auth.isLoggedIn()) {
+  <p class="notice notice-success">You are logged in.</p>
+  <a class="btn btn-submit" routerLink="/public-viewing-page">Go to the ticket list</a>
+} @else {
+  <p class="notice notice-info">
+    <strong>Authorized personnel only.</strong> Residents do not need to log in to
+    <a routerLink="/forms-page">send a ticket</a>.
+  </p>
+
+  @if (errorMessage()) {
+    <p class="notice notice-error" role="alert">{{ errorMessage() }}</p>
+  }
+
+  <form class="box login-box" [formGroup]="loginForm" (ngSubmit)="onSubmit()" novalidate>
+    <h2 class="box-title">Administrator login</h2>
+    <div class="box-body">
+      <div class="row">
+        <label for="username">Username:</label>
+        <input id="username" type="text" formControlName="username" autocomplete="username" />
+      </div>
+      <div class="row">
+        <label for="password">Password:</label>
+        <input id="password" type="password" formControlName="password" autocomplete="current-password" />
+      </div>
+      <button type="submit" [disabled]="loginForm.invalid" class="btn-submit">Login</button>
+    </div>
+  </form>
+}
