@@ -2,14 +2,29 @@ require('dotenv').config();
 const express = require('express');
 const mongoose = require('mongoose');
 const cors = require('cors');
-
+const crypto = require('crypto');
 const app = express();
 app.use(express.json());
 app.use(cors());
 
+const ADMIN_USERNAME = process.env.ADMIN_USERNAME || 'admin';
+const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || 'authgovt1';
+const adminTokens = new Set();
+
+function requireAdmin(req, res, next) {
+  const token = (req.headers.authorization || '').replace('Bearer ', '');
+  if (!adminTokens.has(token)) {
+    return res.status(401).json({ message: 'Admin Login Required.' });
+  }
+  next();
+}
+
 mongoose
   .connect(process.env.MONGODB_URI)
-  .then(() => console.log('MongoDB connected'))
+  .then(() => {
+    console.log('MongoDB connected');
+    addSampleTickets();
+  })
   .catch((err) => console.error('MongoDB connection failed:', err));
 
 const BarFillOut = mongoose.model(
@@ -20,8 +35,17 @@ const BarFillOut = mongoose.model(
     placeOfResidence: { type: String, required: true },
     roadNumber: { type: Number, required: true, min: 1 },
     nameOfResident: { type: String, default: '' },
+    category: {
+      type: String,
+      enumeration: ['Infrastructure', 'Sanitation', 'Peace and Order', 'Health', 'Utilities', 'Noise', 'Other'],
+      default: 'Other',
+    },
+    status: {type: String, enumeration: ['Pending', 'In Progress', 'Resolved', 'Rejected'], default: 'Pending' },
+    createdAt: {type: Date, default: Date.now},
   }),
 );
+
+
 
 app.get('/api/barangay', async (req, res) => {
   try {
