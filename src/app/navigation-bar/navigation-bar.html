@@ -1,5 +1,12 @@
+<header class="top-strip">
+    <img ngSrc="placeholderFlag.png" width="30" height="20" alt="Philippine Flag" disableOptimizedSrcset/>
+    <span>Republic</span>
+</header>
 <nav class="NavigationBar">
-    <div class="app-name">Barangay Forums and Petition Tickets</div>
+    <div class="banner">
+        <img ngSrc="sealPlaceholder.png" width="80" height="80" alt="Barangay Seal" disableOptimizedSrcset/>
+        <div class="app-name">Barangay Forums and Petition Tickets</div>
+    </div>
     <ul class="nav-links">
         <li>
             <a routerLink="/main-page" routerLinkActive="active-link">Home</a>
@@ -12,6 +19,13 @@
         </li>
         <li>
             <a routerLink="/about-page" routerLinkActive="active-link">About</a>
+        </li>
+        <li class="nav-right">
+            @if (auth.isLoggedIn()){
+                <button type="button" (click)="auth.logout()">Logout</button>
+            } @else {
+                <a routerLink="/admin-login" routerLinkActive="active-link">Admin Login</a>
+            }
         </li>
     </ul>
 </nav>
