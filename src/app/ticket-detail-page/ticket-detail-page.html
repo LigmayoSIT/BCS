@@ -1,1 +1,34 @@
-<p>ticket-detail-page works!</p>
+<h1>Ticket Details</h1>
+
+@if (errorMessage()) {
+  <p class="notice notice-error" role="alert">{{ errorMessage() }}</p>
+}
+
+@if (ticket(); as t) {
+  <p>
+    <span [class]="statusClass(t.status)">{{ t.status || 'Pending' }}</span>
+    @if (isOverdue(t)) {
+      <span class="overdue-flag">Overdue</span>
+    }
+  </p>
+
+  <table class="data">
+    <tbody>
+      <tr><th scope="row">Barangay</th><td>{{ t.barangayLocation }}</td></tr>
+      <tr><th scope="row">Category</th><td>{{ t.category || 'Other' }}</td></tr>
+      <tr><th scope="row">Issue or concern</th><td class="long-text">{{ t.issueAndConcern }}</td></tr>
+      <tr><th scope="row">Place of residence</th><td>{{ t.placeOfResidence }}</td></tr>
+      <tr><th scope="row">Road/Street number</th><td>{{ t.roadNumber }}</td></tr>
+      <tr><th scope="row">Submitted by</th><td>{{ t.nameOfResident || 'Anonymous' }}</td></tr>
+      <tr><th scope="row">Date submitted</th><td>{{ t.createdAt | date:'MMM d, y, h:mm a' }}</td></tr>
+    </tbody>
+  </table>
+
+  <p>
+    <a class="btn btn-submit" [routerLink]="['/public-viewing-page', t._id, 'edit']">Edit ticket</a>
+    <button type="button" class="btn-delete" (click)="deleteBarInfo(t._id)">Delete ticket</button>
+    <a class="btn" routerLink="/public-viewing-page">Back to list</a>
+  </p>
+} @else {
+  <p><a class="btn" routerLink="/public-viewing-page">Back to list</a></p>
+}
