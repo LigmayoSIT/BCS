@@ -1,18 +1,85 @@
 <h1>Pending Tickets</h1>
 
+<p class="hint">Restricted page. For authorized Barangay personnel only.</p>
+
+<table class="data summary">
+    <caption>Status summary</caption>
+    <thead>
+        <tr><th scope="col">Pending</th><th scope="col">In Progress</th><th scope="col">Resolved</th><th scope="col">Overdue (over 7 days)</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>{{ summary().pending }}</td>
+            <td>{{ summary().inProgress }}</td>
+            <td>{{ summary().resolved }}</td>
+            <td>{{ summary().overdue }}</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="box">
+    <h2 class="box-title">Search, filter and sort</h2>
+    <div class="box-body toolbar">
+        <div>
+            <label for="search">Search:</label>
+            <input id="search" type="search" #search [value]="searchText()" (input)="searchText.set(search.value)" placeholder="Barangay, issue, name...">
+        </div>
+        <div>
+            <label for="statusFilter">Status:</label>
+            <select id="statusFilter" #statusSelect [value]="statusFilter()" (change)="statusFilter.set(statusSelect.value)">
+                <option value="">All</option>
+                <option value="Pending">Pending</option>
+                <option value="In Progress">In Progress</option>
+                <option value="Resolved">Resolved</option>
+            </select>
+        </div>
+        <div>
+            <label for="sortBy">Sort by:</label>
+            <select id="sortBy" #sortSelect [value]="sortBy()" (change)="sortBy.set(sortSelect.value)">
+                <option value="newest">Newest first</option>
+                <option value="oldest">Oldest first</option>
+                <option value="barangay">Barangay (A-Z)</option>
+            </select>
+        </div>
+        <div>
+            <button type="button" (click)="resetFilters()">Reset</button>
+        </div>
+    </div>
+</div>
+
+<p class="result-count" role="status">Showing {{ tickets().length }} of {{ barangayService.barangayForums().length }} ticket(s).</p>
+
 <div class="ticket-lists">
-    @for (card of barangayService.barangayForums(); track card._id){
+    @for (card of tickets(); track card._id){
         <div class="ticket-card">
+            <p>
+                <span [class]="statusClass(card.status)">{{ card.status || 'Pending' }}</span>
+                @if (isOverdue(card)) {
+                    <span class="overdue-flag">Overdue</span>
+                }
+            </p>
             <h2>{{ card.barangayLocation }}</h2>
             <p class="body"><strong>Issue:</strong>{{ card.issueAndConcern }}</p>
+            <p><strong>Category: </strong>{{ card.category || 'Other' }}</p>
             <p><strong>Residence: </strong>{{ card.placeOfResidence }}</p>
             <p><strong>Road/Street Number: </strong>{{ card.roadNumber }}</p>
             @if (card.nameOfResident){
                 <p><strong>Submitted by: </strong>{{ card.nameOfResident }}</p>
             }
-            <button (click)="deleteBarInfo(card._id)" class="btn-delete">Resolved</button>
+            @if (card.createdAt){
+                <p><strong>Date submitted: </strong>{{ card.createdAt | date:'MMM d, y' }}</p>
+            }
+            <p>
+                <a class="btn" [routerLink]="['/public-viewing-page', card._id]">View details</a>
+                <a class="btn" [routerLink]="['/public-viewing-page', card._id, 'edit']">Edit</a>
+                <button (click)="deleteBarInfo(card._id)" class="btn-delete">Resolved</button>
+            </p>
         </div>
     } @empty {
-        <P>No Tickets have been submitted yet.</P>
+        @if (barangayService.barangayForums().length === 0) {
+            <P>No Tickets have been submitted yet.</P>
+        } @else {
+            <p>No tickets match your search or filter.</p>
+        }
     }
 </div>
