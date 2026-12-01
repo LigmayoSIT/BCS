@@ -1,0 +1,16 @@
+footer {
+  background: #0038A8;
+  border-top: 3px solid #FCD116;
+  color: #FFFFFF;
+  text-align: center;
+  padding: 8px 16px;
+  font-size: 11px;
+}
+
+footer p {
+  margin: 3px 0;
+}
+
+.note {
+  color: #FCD116;
+}

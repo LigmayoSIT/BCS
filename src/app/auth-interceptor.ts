@@ -3,7 +3,6 @@ import { inject } from '@angular/core';
 import { catchError, throwError } from 'rxjs';
 import { Auth } from './auth';
 
-// Sends the admin token with every request, and logs out if the server says it is no longer valid.
 export const authInterceptor: HttpInterceptorFn = (req, next) => {
     const auth = inject(Auth);
     const token = auth.token();
