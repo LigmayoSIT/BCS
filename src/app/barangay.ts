@@ -1,5 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
+import { Auth } from './auth';
 
 export interface BarangayInfo{
     _id: string;
@@ -8,6 +9,9 @@ export interface BarangayInfo{
     placeOfResidence: string;
     roadNumber: number;
     nameOfResident: string;
+    category?: string;
+    status?: string;
+    createdAt?: string;
 }
 export type BarangayInput = Omit<BarangayInfo, '_id'>;
 
@@ -16,12 +20,20 @@ export type BarangayInput = Omit<BarangayInfo, '_id'>;
 })
 export class Barangay {
     private http = inject(HttpClient);
+    private auth = inject(Auth);
     private apiURL = 'http://localhost:5000/api/barangay';
 
     barangayForums = signal<any[]>([]);
 
     fetchBarInfo(){
-        this.http.get<any[]>(this.apiURL).subscribe(data => this.barangayForums.set(data));
+        if (!this.auth.isLoggedIn()) return;
+        this.http.get<any[]>(this.apiURL).subscribe({
+            next: data => this.barangayForums.set(data),
+            error: () => this.barangayForums.set([]),
+        });
+    }
+    getBarInfo(id: string){
+        return this.http.get<BarangayInfo>(`${this.apiURL}/${id}`);
     }
     saveBarInfo(data: BarangayInput){
         return this.http.post(this.apiURL, data);
