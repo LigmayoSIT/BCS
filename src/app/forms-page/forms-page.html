@@ -1,27 +1,56 @@
 <h1>Petition Forms Page</h1>
 
 <div class="forms-page">
+  @if (successMessage()) {
+    <p class="notice notice-success" role="status">{{ successMessage() }}</p>
+  }
+  @if (errorMessage()) {
+    <p class="notice notice-error" role="alert">{{ errorMessage() }}</p>
+  }
   <form [formGroup]="barangayFormsPage" (ngSubmit)="onSubmit()" novalidate>
     <ul class="cardForm">
       <li class="item1">
         <label for="barangayLocation">Barangay:</label>
-        <input id="barangayLocation" type="text" formControlName="barangayLocation" placeholder="Name of your Barangay" />
+        <div>
+          <input id="barangayLocation" type="text" formControlName="barangayLocation" placeholder="Name of your Barangay" />
+          @if (isInvalid('barangayLocation')) { <span class="field-error">Please enter your barangay.</span> }
+        </div>
       </li>
       <li class="item2">
         <label for="issueAndConcern">Issue or concern:</label>
-        <input id="issueAndConcern" type="text" formControlName="issueAndConcern" placeholder="State your concerns or issues" />
+        <div>
+          <input id="issueAndConcern" type="text" formControlName="issueAndConcern" placeholder="State your concerns or issues" />
+          @if (isInvalid('issueAndConcern')) { <span class="field-error">Please write at least 10 characters.</span> }
+        </div>
       </li>  
       <li class="item3">
         <label for="placeOfResidence">Place of residence:</label>
-        <input id="placeOfResidence" type="text" formControlName="placeOfResidence" placeholder="e.g. Juan Road" />
+        <div>
+          <input id="placeOfResidence" type="text" formControlName="placeOfResidence" placeholder="e.g. Juan Road" />
+          @if (isInvalid('placeOfResidence')) { <span class="field-error">Please enter your place of residence.</span> }
+        </div>
       </li>  
       <li class="item4">
         <label for="roadNumber">Postal Number:</label>
-        <input id="roadNumber" type="number" formControlName="roadNumber" placeholder="Road number" />
+        <div>
+          <input id="roadNumber" type="number" formControlName="roadNumber" placeholder="Road number" />
+          @if (isInvalid('roadNumber')) { <span class="field-error">Please enter a number of 1 or more.</span> }
+        </div>
       </li>
       <li class="item5">
         <label for="nameOfResident">Name (Optional):</label>
-        <input id="nameOfResident" type="text" formControlName="nameOfResident" placeholder="Your name" />
+        <div>
+          <input id="nameOfResident" type="text" formControlName="nameOfResident" placeholder="Your name" />
+        </div>
+      <li class="item6">
+        <label for="category">Category:</label>
+        <div>
+          <select id="category" formControlName="category">
+            @for (category of categories; track category) {
+              <option [value]="category">{{ category }}</option>
+            }
+          </select>
+        </div>  
       </li>  
     </ul>
 
