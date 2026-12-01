@@ -1,5 +1,5 @@
 <head>
-    <title>Title Placeholder Test</title>
+    <title>Barangay Concerns</title>
 </head>
 <body>
     <h1>Home Page</h1>
@@ -11,6 +11,24 @@
             involvement, questions, and other publicly barangay related problems.
         </P>
     </div>
-</body>
+    <div class="columns">
+        <div class="box">
+            <h2 class="box-title">How to report a concern</h2>
+            <div class="box-body">
+                <ol>
+                    <li>Open the <a routerLink="/forms-page">Ticket Form</a> and describe your issue or concern.</li>
+                    <li>Choose the category that fits best and tell us where you live.</li>
+                    <li>Submit the form. The Barangay Officials will review your ticket.</li>
+                </ol>
+                <p class="hint">Your name is optional. Tickets can only be read by authorized Barangay personnel.</p>
+                <a class="btn btn-submit" routerLink="/forms-page">File a concern</a>
+            </div>
+        </div>
 
-<p>Text Test</p>
+        <figure class="hall">
+            <img ngSrc="barangay-hall.svg" width="320" height="180" disableOptimizedSrcset
+                 alt="Illustration of a barangay hall flying the Philippine flag">
+            <figcaption>The Barangay Hall (illustration)</figcaption>
+        </figure>
+    </div>
+</body>
