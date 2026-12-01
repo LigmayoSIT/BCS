@@ -1,0 +1,26 @@
+.edit-form {
+  max-width: 700px;
+  padding: 12px;
+  border: 1px solid #00216b;
+  background: #F4F7FD;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 190px 1fr;
+  gap: 8px;
+  padding: 6px 2px;
+  border-bottom: 1px dotted #888888;
+}
+
+label {
+  font-weight: bold;
+  color: #00216b;
+  padding-top: 4px;
+}
+
+.row input,
+.row select,
+.row textarea {
+  width: 100%;
+}

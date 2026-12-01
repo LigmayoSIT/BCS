@@ -8,6 +8,9 @@ export interface BarangayInfo{
     placeOfResidence: string;
     roadNumber: number;
     nameOfResident: string;
+    category: string;
+    status: string;
+    createdAt: Date;
 }
 export type BarangayInput = Omit<BarangayInfo, '_id'>;
 

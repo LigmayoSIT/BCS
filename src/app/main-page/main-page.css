@@ -1,0 +1,30 @@
+body {
+    margin: 0;
+}
+
+.columns {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    margin-top: 14px;
+}
+
+.columns .box {
+    flex: 1;
+}
+
+.hall {
+    flex: 0 0 320px;
+    margin: 0;
+    border: 1px solid #00216b;
+}
+
+.hall img {
+    display: block;
+}
+
+.hall figcaption {
+    padding: 3px 8px;
+    font-size: 11px;
+    text-align: center;
+}

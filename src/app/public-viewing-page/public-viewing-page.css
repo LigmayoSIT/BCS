@@ -1,44 +1,62 @@
-h1 {
-    align-items: center;
+.summary {
     text-align: center;
+}
+
+.summary th,
+.summary td {
+    text-align: center;
+}
+
+.toolbar {
+    display: flex;
+    gap: 14px;
+    align-items: flex-end;
+    flex-wrap: wrap;
+}
+
+.toolbar label {
+    display: block;
+    font-weight: bold;
+    color: #00216b;
+}
+
+.result-count {
+    font-weight: bold;
 }
 
 .ticket-lists {
     display: flex;
     flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    margin-top: 20px;
+    margin-top: 10px;
 }
 
 .ticket-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 600px;
-    height: flex;
-    margin: 10px;
-    padding: 20px;
-    border: 1px solid #ccc;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    margin: 0 0 12px;
+    padding: 10px 14px;
+    border: 1px solid #00216b;
+    border-left: 6px solid #0038A8;
+}
+
+.ticket-card h2 {
+    margin: 4px 0;
+}
+
+.ticket-card p {
+    margin: 4px 0;
 }
 
 .body {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    width: 500px;
-    height: flex;
-    margin: 10px;
-    padding: 20px;
-    border: 1px solid #ccc;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-    border-radius: 8px;
+    padding: 8px 10px;
+    border: 1px solid #9AA8C7;
+    background: #F4F7FD;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.body strong {
+    margin-right: 6px;
 }
 
 body {
     background-color: #2b2b88;
 }
-
