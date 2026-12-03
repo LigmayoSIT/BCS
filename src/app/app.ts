@@ -13,5 +13,5 @@ import { AboutPage } from './about-page/about-page';
   templateUrl: './app.html',
 })
 export class App {
-  protected readonly title = signal('SPCU');
+  protected readonly title = signal('Barangay Complaint System');
 }
