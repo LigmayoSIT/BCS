@@ -74,7 +74,7 @@ app.get('/api/barangay/:id', requireAdmin, async (req, res) =>{
   }
 });
 
-app.post('/api/barangay', requireAdmin, async (req, res) => {
+app.post('/api/barangay', async (req, res) => {
   try {
     const created = await BarFillOut.create(req.body);
     res.status(201).json(created);
