@@ -7,7 +7,7 @@
   @if (errorMessage()) {
     <p class="notice notice-error" role="alert">{{ errorMessage() }}</p>
   }
-  <form [formGroup]="barangayFormsPage" (ngSubmit)="onSubmit()" novalidate>
+  <form [formGroup]="barangayFormsPage" (ngSubmit)="onSubmit()" novalidate autocomplete="off">
     <ul class="cardForm">
       <li class="item1">
         <label for="barangayLocation">Barangay:</label>
