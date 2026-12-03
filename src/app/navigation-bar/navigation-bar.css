@@ -28,7 +28,7 @@ ul {
   padding: 0;
   overflow: hidden;
   background-color: #0038A8;
-  border-top: 3px solid #FCD116;
+  border-top: 3px solid #001170;
 }
 
 ul li {
@@ -47,13 +47,13 @@ ul li button {
 
 ul li a:hover,
 ul li button:hover {
-  background-color: #FCD116;
-  color: #000000;
+  background-color: #001170;
+  color: #ececec;
 }
 
 .active-link {
-  background-color: #FCD116;
-  color: #000000;
+  background-color: #001170;
+  color: #ececec;
 }
 
 .nav-right {
